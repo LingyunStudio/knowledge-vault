@@ -113,7 +113,7 @@ apply 家族的现代替代是 **purrr::map**（tidyverse，类型一致性更�
 - `[1, ]` 掉维：需要保形加 `drop = FALSE`；列循环收集时形态错乱。
 - `$` 部分匹配静默取错列：脚本用 `[["精确名"]]`。
 - `df[df$x > 0, ]` 遇 NA 行为不定（NA 行保留为 NA 行）：先 `!is.na()` 或用 dplyr::filter（NA 自动排除）。
-- sapply 的输出形态随输入变化：生产代码 vapply/map_dbl 声明类型。
+- sapply 的输出形态随输入变化：生产代码 vapply/map\_dbl 声明类型。
 - `which` 的结果直接当逻辑用（`df[which(df$x>0), ]` 冗余且丢 NA 语义）：直接用逻辑向量。
 - 索引越界返回 NA 而不报错：长度校验进防御（`stopifnot`）。
 
@@ -122,7 +122,7 @@ apply 家族的现代替代是 **purrr::map**（tidyverse，类型一致性更�
 - 向量五下标（正/负/逻辑/名/零）+ 索引赋值构成取数与改数的对称语法；负号是排除，逻辑下标是过滤的正道。
 - 定位三件套：which（位置）、match（首现位置、保序重排）、%in%（存在性批量）。
 - 容器语法：矩阵 `[r, c]` 与 drop、df 的 `$`/`[[ ]]`/`[ ]` 三态、list 的容器/内容二分——单双括号总纲贯穿。
-- apply 家族与 purrr 是「批量应用函数」的 R 形态：交互用 sapply、代码用 vapply/map_dbl 声明类型。
+- apply 家族与 purrr 是「批量应用函数」的 R 形态：交互用 sapply、代码用 vapply/map\_dbl 声明类型。
 - 索引的宽容（越界 NA、部分匹配）是交互便利与脚本隐患的同一枚硬币——生产代码用显式与断言补墙。
 
 ## 8. 练习
@@ -142,7 +142,7 @@ apply 家族的现代替代是 **purrr::map**（tidyverse，类型一致性更�
 > [!TIP]
 > 思路不 drop 时第一列是向量，与第二列矩阵 rbind 形态错乱。`drop = FALSE` 是「批量矩阵处理」的隐形保镖——形态一致性 bug 的最常见修复点。
 
-**4.** 用 tapply 实现「按组求均值」，再用 dplyr 的 group_by+summarise 重写——对比两版代码的可读性与结果对象类型（矩阵 vs table）。
+**4.** 用 tapply 实现「按组求均值」，再用 dplyr 的 group\_by+summarise 重写——对比两版代码的可读性与结果对象类型（矩阵 vs table）。
 
 > [!TIP]
 > 思路tapply 返回 array（levels 组合），dplyr 返回 tibble（可直接续管道）。base R 与 tidyverse 是「两套方言」——现代代码建议一套为主，读懂另一套。

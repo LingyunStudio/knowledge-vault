@@ -6,6 +6,8 @@ Typora 式所见即所得的本地知识库：文章在**渲染后的排版上�
 
 基于 **Tauri 2（Rust）+ React 19 + Milkdown/Crepe（ProseMirror）**，内容是带 YAML front matter 的标准 Markdown 文件，可随时用其他编辑器打开。
 
+<img src="https://cdn.jsdelivr.net/gh/LingyunStudio/LingyunImg@master/2026/10/upgit_20261004_1791126023.png" alt="image-20261004230022386" style="zoom: 67%;" />
+
 ## 功能
 
 - **永久 WYSIWYG**：阅读态与编辑态是同一个 contenteditable DOM（Crepe 预设，ProseMirror 内核）
